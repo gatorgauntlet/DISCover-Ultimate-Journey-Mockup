@@ -171,6 +171,7 @@ html.snap .scene{scroll-snap-align:start;min-height:calc(100svh - var(--bar));di
 .card.got{border-color:var(--play-blue)}
 .clip{aspect-ratio:16/10;border-radius:12px;background:linear-gradient(160deg,#063a78,#00112a);display:grid;place-items:center;color:#fff;font:600 13px/1.3 var(--body);text-align:center}
 .clip i{font-style:normal;font-size:40px;display:block}
+.clip.vid{background:#000;overflow:hidden;place-items:stretch}.clip.vid video{width:100%;height:100%;object-fit:contain;display:block}
 .card h3{font:700 21px/1.1 var(--play);color:var(--light-head)}
 .card p{font-size:15px;line-height:1.4}
 .card .try{background:rgba(0,156,222,.12);border-radius:10px;padding:8px 10px;font-size:14px}
@@ -356,7 +357,7 @@ html.snap .scene{scroll-snap-align:start;min-height:calc(100svh - var(--bar));di
       </ol>
     </div>
     <div class="howart">
-      <figure><div class="minicard"><div class="clip"><div><i>▶</i>15-second clip</div></div><h3>Backhand</h3><div class="try"><b>Mission: try it for real</b>10 catchable backhands to a partner.</div><span class="stamp">Mission complete ✦</span></div><figcaption>A mission</figcaption></figure>
+      <figure><div class="minicard"><div class="clip vid"><video src="videos/backhand.mp4" muted loop autoplay playsinline preload="metadata" aria-label="Backhand demo video"></video></div><h3>Backhand</h3><div class="try"><b>Mission: try it for real</b>10 catchable backhands to a partner.</div><span class="stamp">Mission complete ✦</span></div><figcaption>A mission</figcaption></figure>
       <figure><svg id="bagDone" viewBox="0 0 340 214" aria-hidden="true"></svg><figcaption>Your finished bag</figcaption></figure>
     </div>
   </div>
@@ -648,6 +649,8 @@ var D={
  outcut:'<circle cx="50" cy="60" r="6"/><ellipse cx="62" cy="60" rx="5" ry="3"/><circle cx="50" cy="40" r="6"/><path marker-end="url(#ah)" d="M50 32V6"/>',
  stack:'<circle cx="50" cy="62" r="5"/><ellipse cx="61" cy="62" rx="5" ry="3"/><circle cx="50" cy="44" r="5"/><circle cx="50" cy="31" r="5"/><circle cx="50" cy="18" r="5"/><circle cx="50" cy="5" r="4"/>'
 };
+var CLIPS={backhand:"videos/backhand.mp4"};
+function clipHtml(s){ if(CLIPS[s.id]) return '<div class="clip vid"><video src="'+CLIPS[s.id]+'" controls playsinline preload="metadata" aria-label="'+mission(s.id).name+' demo video"></video></div>'; return '<div class="clip"><div><i>▶</i>15-second clip goes here</div></div>'; }
 var PAIRS=[["backhand","Backhand","Starts across your body"],["forehand","Forehand","Flick from your throwing side"],["hammer","Hammer","Up and over the top"],["alligator","Alligator Catch","One hand on top, one below"],["incut","In-Cut","Run toward the thrower"],["outcut","Out-Cut","Run away and go long"],["stack","The Stack","Line up to make space"]];
 var STATIONS=[
  ["toss","Play Toss","Swipe throws and knock over cones",'<path d="M10 54H110M10 8H110M10 8V54M110 8V54M10 18H110M10 44H110"/><path d="M40 40l4-9 4 9zM70 30l4-9 4 9z"/><ellipse cx="88" cy="26" rx="8" ry="3"/><path d="M60 50Q70 36 80 28" stroke-dasharray="3 4"/>'],
@@ -759,7 +762,7 @@ var curCat="throws";
 function renderMoves(){
   $("#cats").innerHTML=CATS.map(function(c){return '<button class="cat" data-cat="'+c.id+'" aria-pressed="'+(c.id===curCat)+'">'+c.emo+" "+c.name+'</button>'}).join("");
   $("#cards").innerHTML=MOVES.filter(function(s){return s.cat===curCat}).map(function(s){var g=done(s.id);
-    return '<article class="card '+(g?"got":"")+'"><div class="clip"><div><i>▶</i>15-second clip goes here</div></div><h3>'+mission(s.id).name+'</h3><p>'+s.def+'</p><div class="try"><b>Mission: try it for real</b>'+s.tryit+'</div>'+
+    return '<article class="card '+(g?"got":"")+'">'+clipHtml(s)+'<h3>'+mission(s.id).name+'</h3><p>'+s.def+'</p><div class="try"><b>Mission: try it for real</b>'+s.tryit+'</div>'+
     (g?'<button class="btn small done" disabled>Mission complete ✦</button>':'<button class="btn small red" data-did="'+s.id+'">I did it! ✋</button>')+'</article>'}).join("");
 }
 var byCat="ath";
