@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass It On Throw-a-thon | DISCover Ultimate</title>
+<link rel="stylesheet" href="css/discover-ultimate-youth-fun.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=DM+Sans:wght@400;500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* page styles */
+body{margin:0}
+a{color:#002b5c}a:hover{color:#063a78}
+.du-root{--white:#ffffff;--off-white:#fafafa;--warm-white:#f5f3f0;--light-gray:#d9d9d9;--charcoal:#5f5f5f;--slate:#221924;--red:#9d1535;--bright-red:#b30839;--red-50:#fef2f4;--blue:#002b5c;--navy-deep:#00112a;--light-blue:#2964a8;--blue-50:#eff6ff;--blue-100:#dbeafe;--blue-bright:#063a78;--navy-ink:#001a3a;--sky:#7fb0ff;--white-92:rgba(255,255,255,.92);--white-90:rgba(255,255,255,.9);--white-85:rgba(255,255,255,.85);--white-80:rgba(255,255,255,.8);--white-75:rgba(255,255,255,.75);--white-50:rgba(255,255,255,.5);--white-30:rgba(255,255,255,.3);--white-18:rgba(255,255,255,.18);--white-10:rgba(255,255,255,.1);--white-08:rgba(255,255,255,.08);--black-55:rgba(0,0,0,.55);--font-body:"DM Sans",system-ui,sans-serif;--font-cond:"futura-pt-condensed","futura-pt","Barlow Condensed",system-ui,sans-serif;--font-head:"futura-pt","Jost",system-ui,sans-serif;--r-action:0px;--r-content:4px;--r-card:16px;--r-pill:100px;--s-10:4px;--s-20:8px;--s-30:12px;--s-40:16px;--s-50:24px;--s-60:32px;--s-70:48px;--s-80:64px;--shadow-red-button:0 8px 28px rgba(179,8,57,.4);--shadow-eyebrow:0 4px 18px rgba(179,8,57,.45);--scrim-hero:linear-gradient(180deg,rgba(0,17,40,.55) 0%,rgba(0,17,40,.12) 38%,rgba(0,17,40,.9) 100%);--hero-fallback:linear-gradient(160deg,#013169,#00112a);--watch-stripes:repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 2px,transparent 2px 14px);--watch-base:linear-gradient(165deg,#063a78,#002b5c 45%,#001a3a)}
+.pt-wrap{max-width:1100px;margin:0 auto;padding:72px 24px}
+.pt-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pt-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.pt-f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.pt-g3,.pt-g2{grid-template-columns:minmax(0,1fr)}.pt-wrap{padding:48px 24px}}
+@media (max-width:520px){.pt-f2{grid-template-columns:minmax(0,1fr)}}
+.pt-field{display:flex;flex-direction:column;gap:6px;font:600 14px/1.3 "DM Sans",system-ui,sans-serif;color:#221924}
+.pt-field input,.pt-field select{font:500 16px/1.2 "DM Sans",system-ui,sans-serif;color:#221924;background:#ffffff;border:1.5px solid #5f5f5f;border-radius:4px;padding:13px 12px;min-height:48px;box-sizing:border-box;width:100%}
+.pt-field input:focus-visible,.pt-field select:focus-visible,.pt-seg:focus-visible{outline:3px solid #002b5c;outline-offset:2px}
+.pt-check{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.45 "DM Sans",system-ui,sans-serif;color:#221924}
+.pt-check input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#002b5c}
+.pt-seg{flex:1 1 240px;min-height:56px;padding:0 20px;border:2px solid #002b5c;border-radius:0;background:#ffffff;color:#002b5c;font:600 17px/1.1 "DM Sans",system-ui,sans-serif;cursor:pointer}
+.pt-seg[aria-pressed="true"]{background:#002b5c;color:#ffffff}
+.pt-th{text-align:left;padding:12px 16px;font:700 13px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7fb0ff;border-bottom:1.5px solid rgba(255,255,255,.3)}
+.pt-td{padding:14px 16px;font:500 16px/1.4 "DM Sans",system-ui,sans-serif;color:rgba(255,255,255,.92);border-bottom:1px solid rgba(255,255,255,.18)}
+/* integration: mockup banner, nav, video, toast */
+.pt-banner{margin:0;background:#ffd23f;color:#00112a;font:600 14px/1.35 "DM Sans",system-ui,sans-serif;text-align:center;padding:8px 16px}
+.pt-nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.pt-nav a{color:#ffffff;font:600 15px/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.5);padding:6px 0}
+.pt-nav a:hover{color:#ffffff;border-color:#ffffff}
+.tat-video{margin:0;width:100%;max-width:760px}
+.tat-video video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:4px;background:#00112a;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.pt-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,180%);z-index:50;background:#002b5c;color:#ffffff;border-radius:4px;padding:14px 20px;font:600 16px/1.35 "DM Sans",system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.4);max-width:min(92vw,520px);text-align:center;transition:transform .3s}
+.pt-toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.pt-toast{transition:none}}
+.pt-link-light{color:#7fb0ff}
+</style>
+</head>
+<body>
+<p class="pt-banner" role="note">Preview mockup: the forms don't submit yet, and [bracketed] wording is draft.</p>
+<div class="du-root" style="background: #00112a; color: #221924; font-family: 'DM Sans', system-ui, sans-serif">
+
+<header style="background: linear-gradient(180deg,rgba(0,17,40,.55) 0%,rgba(0,17,40,.12) 38%,rgba(0,17,40,.9) 100%), linear-gradient(160deg,#013169,#00112a); color: #ffffff; min-height: 680px; display: flex; flex-direction: column">
+<div style="max-width: 1376px; width: 100%; margin: 0 auto; box-sizing: border-box">
+<div class="du-topbar"><a class="du-topbar__logo" href="../"><img src="assets/usa-ultimate-logo.svg" alt="USA Ultimate: back to DISCover Ultimate"/></a><nav class="pt-nav" aria-label="Throw-a-thon"><a href="../">← DISCover Ultimate</a><a href="kids/">Kids’ page</a></nav></div>
+</div>
+<div style="max-width: 1376px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 72px clamp(1.5rem, 5vw, 3rem) 40px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; flex-grow: 1; justify-content: flex-end">
+<span class="du-eyebrow"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="1"></circle></svg>A DISCover Ultimate Fundraiser</span>
+<h1 style="margin: 0; font-family: 'futura-pt-condensed', 'futura-pt', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(3.5rem, 9.5vw, 7.5rem); line-height: .84; letter-spacing: -.025em; text-shadow: 0 2px 24px rgba(0,0,0,.55), 0 1px 4px rgba(0,0,0,.4); max-width: 11ch">Pass It On Throw-a-thon</h1>
+<p style="margin: 0; font-size: clamp(1.125rem, 2vw, 1.375rem); line-height: 1.45; font-weight: 500; color: rgba(255,255,255,.92); max-width: 40ch; text-shadow: 0 1px 12px rgba(0,0,0,.55)">One PE class. Two disc games. Money for your school's PE program, and a first disc for a kid somewhere new.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#signup" class="du-btn du-btn--red">Sign Up Your Student<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<a href="#register" class="du-btn du-btn--ghost">Register a School</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; width: 100%; padding-top: 24px">
+<figure class="tat-video">
+  <video src="../videos/pass-it-on-throw-a-thon.mp4" muted playsinline loop controls preload="metadata" aria-label="Pass It On Throw-a-thon: 30-second explainer">
+    <track kind="captions" src="../videos/pass-it-on-throw-a-thon.en.vtt" srclang="en" label="English">
+  </video>
+</figure>
+<a class="du-cue" href="#how" style="justify-content:flex-start;color:inherit;text-decoration:none"><span>See how it works</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v11M3 9l5 5 5-5"></path></svg></a>
+</div>
+</div>
+</header>
+
+<section id="how" style="background: #fafafa">
+<div class="pt-wrap" style="display: flex; flex-direction: column; gap: 32px">
+<div class="du-heading du-heading--light"><p class="du-kicker">Three steps</p><h2 class="du-h">How It Works</h2></div>
+<div class="pt-g3">
+<div style="background: #ffffff; border: 1.5px solid #d9d9d9; border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'futura-pt-condensed', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; font-size: 56px; line-height: .9; color: #9d1535">1</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #002b5c">Sign Up</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #221924">A teacher registers the school. A parent or guardian signs up each student in about two minutes.</p>
+</div>
+<div style="background: #ffffff; border: 1.5px solid #d9d9d9; border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'futura-pt-condensed', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; font-size: 56px; line-height: .9; color: #9d1535">2</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #002b5c">Throw and Catch</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #221924">During Challenge Week, students play two disc games in PE and score Disc Points.</p>
+</div>
+<div style="background: #ffffff; border: 1.5px solid #d9d9d9; border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'futura-pt-condensed', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; font-size: 56px; line-height: .9; color: #9d1535">3</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #002b5c">Pass It On</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #221924">Family and friends give online. Your school keeps a share, and the rest brings ultimate to new schools.</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 16px; font-weight: 600; color: #5f5f5f">No door-to-door. No product sales. No cost to take part.</p>
+</div>
+</section>
+
+<section style="background: repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 2px,transparent 2px 14px), linear-gradient(165deg,#063a78,#002b5c 45%,#001a3a); color: #ffffff">
+<div class="pt-wrap" style="display: flex; flex-direction: column; gap: 32px">
+<div class="du-heading du-heading--blue"><p class="du-kicker">Two minutes each</p><h2 class="du-h">Score Disc Points</h2></div>
+<div class="pt-g3">
+<div style="background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.3); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #ffffff">Figure 8s</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.92)">Run a figure 8 around two cones while a partner tosses a short pass. Count every catch in two minutes.</p>
+</div>
+<div style="background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.3); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #ffffff">Partner Pepper</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.92)">Throw back and forth with a partner. Count every completed catch in two minutes.</p>
+</div>
+<div style="background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.3); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #ffffff">Class Total</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.92)">The whole class throws for five minutes and adds it up. It counts toward class rewards, not pledges.</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff">Disc Points = Figure 8 catches + Pepper completions</p>
+<div style="overflow-x: auto">
+<table style="border-collapse: collapse; width: 100%; min-width: 520px">
+<thead>
+<tr><th class="pt-th" scope="col">Grades</th><th class="pt-th" scope="col">Distance</th><th class="pt-th" scope="col">Disc</th></tr>
+</thead>
+<tbody>
+<tr><td class="pt-td">K to 2</td><td class="pt-td">5 yards</td><td class="pt-td">J*Star</td></tr>
+<tr><td class="pt-td">3 to 5</td><td class="pt-td">7 yards</td><td class="pt-td">Either disc in grade 3, UltraStar from grade 4</td></tr>
+<tr><td class="pt-td">6 to 8</td><td class="pt-td">10 yards</td><td class="pt-td">UltraStar</td></tr>
+<tr><td class="pt-td">9 to 12</td><td class="pt-td">10 yards</td><td class="pt-td">UltraStar</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section style="background: #fafafa">
+<div class="pt-wrap" style="display: flex; flex-direction: column; gap: 32px">
+<div class="du-heading du-heading--light"><p class="du-kicker">Two good causes</p><h2 class="du-h">Where the Money Goes</h2></div>
+<div style="display: flex; min-height: 72px; border-radius: 4px; overflow: hidden" role="img" aria-label="30 to 40 percent goes back to your school. The rest goes to youth ultimate through The Ultimate Foundation.">
+<div style="flex: 30 1 0; background: #002b5c; color: #ffffff; display: flex; align-items: center; padding: 12px 16px; font-size: 18px; font-weight: 700">30% school</div>
+<div style="flex: 10 1 0; background: #2964a8; color: #ffffff; display: flex; align-items: center; padding: 12px 10px; font-size: 16px; font-weight: 700">+10%</div>
+<div style="flex: 60 1 0; background: #b30839; color: #ffffff; display: flex; align-items: center; padding: 12px 16px; font-size: 18px; font-weight: 700">Youth ultimate</div>
+</div>
+<div class="pt-g2">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #002b5c">Your School</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #221924">30% of what your school raises comes back as a grant for PE and athletics. It rises to 40% when half your students register. Your school chooses cash or equipment credit.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #002b5c">The Ultimate Foundation</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #221924">The rest goes to The Ultimate Foundation, the philanthropic arm of USA Ultimate. It fuels a future for ultimate that is accessible to all backgrounds and identities: starter kits, coach training and new programs for kids who haven't found a disc yet.</p>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #5f5f5f">[Draft language, pending Ultimate Foundation review]</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 2px,transparent 2px 14px), linear-gradient(165deg,#063a78,#002b5c 45%,#001a3a); color: #ffffff">
+<div class="pt-wrap" style="display: flex; flex-direction: column; gap: 32px">
+<div class="du-heading du-heading--blue"><p class="du-kicker">Real gear for real effort</p><h2 class="du-h">Prizes and Rewards</h2></div>
+<div style="background: #ffffff; color: #221924; border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #002b5c">The Spirit Mission Is Free</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">At a school running a Throw-a-thon, students finish their virtual bag on the DISCover Ultimate Pack Your Bag page. Every one who does earns a wristband and one entry in the national drawing, whether or not they raise a dollar.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Any kid who packs a bag still gets the free sticker pack, Throw-a-thon or not. <a href="../#hub" style="font-weight: 700">Open the virtual bag</a></p>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #5f5f5f">[National drawing prize to be confirmed]</p>
+</div>
+<div class="pt-g2">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #7fb0ff">Student rewards</h3>
+<div style="display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18)"><span style="flex: none; width: 104px; font-family: 'futura-pt-condensed', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 26px; line-height: 1">Sign up</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">Disc Crew sticker</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18)"><span style="flex: none; width: 104px; font-family: 'futura-pt-condensed', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 26px; line-height: 1">Mission</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">Wristband and a national drawing entry</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18)"><span style="flex: none; width: 104px; font-family: 'futura-pt-condensed', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; font-size: 26px; line-height: 1">$25</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">Mini disc</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18)"><span style="flex: none; width: 104px; font-family: 'futura-pt-condensed', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; font-size: 26px; line-height: 1">$50</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">Throw-a-thon T-shirt</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18)"><span style="flex: none; width: 104px; font-family: 'futura-pt-condensed', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; font-size: 26px; line-height: 1">$100</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">Custom J*Star disc</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18)"><span style="flex: none; width: 104px; font-family: 'futura-pt-condensed', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; font-size: 26px; line-height: 1">$250</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">Glow disc and headband</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18)"><span style="flex: none; width: 104px; font-family: 'futura-pt-condensed', 'Barlow Condensed', system-ui, sans-serif; font-weight: 800; font-style: italic; font-size: 26px; line-height: 1">$500</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">Team USA pack</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #7fb0ff">School rewards</h3>
+<div style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">Half a class registers</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">A class set of 10 J*Star discs</span></div>
+<div style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">School raises $1,000</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">Starter kit of discs and cones, plus Community Coach access</span></div>
+<div style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">Every 20 Spirit Missions</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">One entry in the national school equipment drawing</span></div>
+<div style="padding: 12px 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">Half the school registers</span><span style="font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.92)">Your school's share rises from 30% to 40%</span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.8)">[Draft ladder. Items and prize budget to be confirmed]</p>
+</div>
+</section>
+
+<section id="signup" style="background: #fafafa">
+<div class="pt-wrap" style="display: flex; flex-direction: column; gap: 24px; max-width: 780px">
+<div class="du-heading du-heading--light"><p class="du-kicker">About two minutes</p><h2 class="du-h">Sign Up Today</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" class="pt-seg" aria-pressed="true" data-role="parent">I'm a Parent or Guardian</button>
+<button type="button" class="pt-seg" aria-pressed="false" data-role="teacher">I'm a Teacher or Coordinator</button>
+</div>
+
+<div data-panel="parent">
+<div style="background: #ffffff; border: 1.5px solid #d9d9d9; border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<label class="pt-field">Find your school<input type="search" placeholder="School name or ZIP code"></label>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5f5f5f">School not listed yet? <a href="#" data-principal style="font-weight: 700">Send your principal the ask</a></p>
+<div class="pt-f2">
+<label class="pt-field">Parent or guardian first name<input type="text"></label>
+<label class="pt-field">Parent or guardian last name<input type="text"></label>
+</div>
+<label class="pt-field">Parent or guardian email<input type="email"></label>
+<label class="pt-check"><input type="checkbox">I am this student's parent or legal guardian, and I am 18 or older.</label>
+<div class="pt-f2">
+<label class="pt-field">Student first name<input type="text"></label>
+<label class="pt-field">Student last initial<input type="text"></label>
+</div>
+<div class="pt-f2">
+<label class="pt-field">Grade<select><option>Choose a grade</option><option>Kindergarten</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+<label class="pt-field">Mobile phone (optional)<input type="tel"></label>
+</div>
+<label class="pt-check"><input type="checkbox">Text me reminders and my student's progress. Message and data rates may apply. Reply STOP to unsubscribe.</label>
+<label class="pt-check"><input type="checkbox">I agree to the Youth Consent and Release and the Solicitation Disclosure, and I consent to my student taking part. [Documents pending legal review]</label>
+<!-- TODO: wire to the donation platform (Neon CRM, or Givebutter as fallback). UI only for now. -->
+<button type="button" class="du-btn du-btn--red du-btn--block" data-preview>Create My Student&#x27;s Page<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5f5f5f">Students never create accounts. Their page shows a first name and last initial only.</p>
+</div>
+</div>
+
+<div data-panel="teacher" hidden>
+<div style="background: #ffffff; border: 1.5px solid #d9d9d9; border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div class="pt-f2">
+<label class="pt-field">School name<input type="text"></label>
+<label class="pt-field">School ZIP code<input type="text"></label>
+</div>
+<div class="pt-f2">
+<label class="pt-field">Your name<input type="text"></label>
+<label class="pt-field">Your role<select><option>Choose a role</option><option>PE teacher</option><option>Classroom teacher</option><option>Athletic director</option><option>Principal</option><option>PTA or booster club</option></select></label>
+</div>
+<label class="pt-field">School email<input type="email"></label>
+<div class="pt-f2">
+<label class="pt-field">Students enrolled<input type="text"></label>
+<label class="pt-field">Grades taking part<select><option>Choose grades</option><option>K to 2</option><option>3 to 5</option><option>6 to 8</option><option>9 to 12</option><option>More than one band</option></select></label>
+</div>
+<label class="pt-field">Your Challenge Week<select><option>Choose a week</option><option>Late September</option><option>Early October</option><option>Mid October</option><option>Late October</option><option>Spring window, April to May</option></select></label>
+<label class="pt-check"><input type="checkbox">My principal has approved this, or I will get approval before our Challenge Week.</label>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<!-- TODO: wire to the donation platform (Neon CRM, or Givebutter as fallback). UI only for now. -->
+<button type="button" class="du-btn du-btn--red" data-preview>Register My School<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+<button type="button" class="du-btn du-btn--navy" data-principal>Send My Principal the Ask</button>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5f5f5f">You get a school page and a teacher kit right away: a 40-minute class plan, a scoring card and a note for families.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.45"><a href="explainers/Pass-It-On-Throw-a-thon-Explainer-Pack.pdf" target="_blank" rel="noopener" style="font-weight: 700">Download the school info pack (PDF, 6 pages)</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="background: #00112a; color: #ffffff">
+<div class="pt-wrap" style="display: flex; flex-direction: column; gap: 32px">
+<div class="du-heading du-heading--navy"><h2 class="du-h">Good to Know</h2></div>
+<div class="pt-g2">
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Is my gift tax-deductible?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.9)">Gifts go to The Ultimate Foundation, a 501(c)(3) nonprofit, and you get a receipt by email. [Final wording pending legal review]</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">How do per-point pledges work?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.9)">Most people give a flat amount. You can also pledge $1 per Disc Point, paid up front at the student's goal and capped at $50 unless you raise it.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Do students go door to door?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.9)">Never. Students share their page with family and friends by text, email or a printed QR code.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">What do you collect about my child?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.9)">A first name, last initial, grade and school. A parent or guardian owns the account.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Can we give cash or a check?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.9)">Yes. Your school coordinator records it so it counts toward your student's page. [Process pending platform setup]</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Can every student take part?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.9)">Yes. Each game has seated, shorter-distance and buddy-thrower options, and the Spirit Mission is free.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Is there an info pack for our school?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.9)">Yes. <a class="pt-link-light" href="explainers/Pass-It-On-Throw-a-thon-Explainer-Pack.pdf" target="_blank" rel="noopener" style="font-weight: 700">Download the school info pack</a> (PDF, 6 pages): how it works, the games, the money split and a note you can send your principal.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">What if our school isn't running one?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.9)">Kids can still pack their virtual bag on the <a class="pt-link-light" href="../" style="font-weight: 700">DISCover Ultimate page</a> and get the free sticker pack. The wristband and drawing entry are for students at Throw-a-thon schools. <a class="pt-link-light" href="#" data-principal style="font-weight: 700">Ask your principal to join</a>.</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.8)">Sponsors</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 160px; min-height: 72px; border: 1.5px dashed rgba(255,255,255,.5); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.8)">[Sponsor logo]</div>
+<div style="flex: 1 1 160px; min-height: 72px; border: 1.5px dashed rgba(255,255,255,.5); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.8)">[Sponsor logo]</div>
+<div style="flex: 1 1 160px; min-height: 72px; border: 1.5px dashed rgba(255,255,255,.5); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.8)">[Sponsor logo]</div>
+<div style="flex: 1 1 160px; min-height: 72px; border: 1.5px dashed rgba(255,255,255,.5); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.8)">[Sponsor logo]</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.8); max-width: 80ch">Donations are made to The Ultimate Foundation, a 501(c)(3) nonprofit, and are tax-deductible to the extent allowed by law. 30% to 40% of the funds each school raises are granted back to that school for physical education and athletics. The rest supports youth ultimate access through The Ultimate Foundation and USA Ultimate. [Draft disclosure, pending legal review. EIN to be confirmed]</p>
+</div>
+</footer>
+
+</div>
+<div class="pt-toast" id="ptToast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  // Parent / teacher switch on the sign-up form.
+  const setRole = (role) => {
+    document.querySelectorAll('[data-role]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.role === role)));
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== role; });
+  };
+  document.querySelectorAll('[data-role]').forEach((b) => b.addEventListener('click', () => setRole(b.dataset.role)));
+  // #register opens the school (teacher) side; #signup opens the parent side.
+  const fromHash = () => {
+    if (location.hash === '#register') { setRole('teacher'); document.getElementById('signup').scrollIntoView(); }
+    else if (location.hash === '#signup') { setRole('parent'); }
+  };
+  window.addEventListener('hashchange', fromHash); fromHash();
+
+  // Toast for preview-only buttons.
+  const toastEl = document.getElementById('ptToast'); let tt;
+  const toast = (t) => { toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 3800); };
+  // TODO: replace with a real submission handler once the donation platform is chosen.
+  document.querySelectorAll('[data-preview]').forEach((b) => b.addEventListener('click', () => toast('Preview only: sign-ups open once the donation platform is set up.')));
+
+  // "Send your principal the ask": email draft from the explainer pack, page 1.
+  const subject = 'A free PE fundraiser that gives 30% or more back to our school';
+  const body = ["Hi [Name],", "",
+    "I'd like our school to join the Pass It On Throw-a-thon, a one-week DISCover Ultimate fundraiser from The Ultimate Foundation and USA Ultimate.", "",
+    "Students play two short disc games in PE, and families can sponsor them online. There are no product sales and no door-to-door.", "",
+    "Our school keeps 30% for PE and athletics, or 40% if half our students register. It takes one class period and a two-minute online signup.", "",
+    "Learn more: " + new URL('./', location.href).href, "",
+    "Can we register?", "", "[Your name]"].join('\n');
+  const mailto = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  document.querySelectorAll('[data-principal]').forEach((a) => {
+    if (a.tagName === 'A') a.href = mailto; else a.addEventListener('click', () => { location.href = mailto; });
+  });
+
+  // Explainer video: play while on screen (muted), never autoplay for reduced-motion users.
+  const v = document.querySelector('.tat-video video');
+  if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: 0.4 }).observe(v);
+  }
+})();
+</script>
+</body>
+</html>

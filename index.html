@@ -193,6 +193,11 @@ html.snap .scene{scroll-snap-align:start;min-height:calc(100svh - var(--bar));di
 .hold::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.28);transform:scaleX(0);transform-origin:left}
 .hold.holding::before{transform:scaleX(1);transition:transform 2s linear}
 .hold span{position:relative}
+/* throw-a-thon */
+.tatvid{margin:20px 0 0;max-width:760px}
+.tatvid video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:18px;background:var(--navy-deep);box-shadow:0 8px 24px rgba(0,0,0,.35);outline:3px solid var(--play-blue);outline-offset:-3px}
+.tatfine{font-size:14px;max-width:52ch;margin-top:14px;color:var(--chalk-80)}
+.msg a{color:#fff;font-weight:700}
 .grown{margin-top:20px;background:var(--light-ground);color:var(--light-ink);border-radius:18px;padding:18px;max-width:720px}
 .grown h3{font:700 20px/1.2 var(--play);color:var(--light-head)}
 .grown ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
@@ -439,13 +444,35 @@ html.snap .scene{scroll-snap-align:start;min-height:calc(100svh - var(--bar));di
         <div id="claimOpts" hidden><p class="note">In the real build this opens a USA Ultimate store or checkout page with two choices:</p>
           <div class="opts"><div class="opt"><b>Pay for shipping</b><span>The sticker pack is free. You cover postage.</span><button class="btn navy small" data-soon>Choose</button></div>
           <div class="opt"><b>Join USA Ultimate</b><span>Buy your child a membership and shipping is free.</span><button class="btn red small" data-soon>Choose</button></div></div></div></li>
-      <li><button class="lk soon" data-soon>🏫 Host a DISCover Ultimate fundraiser at school (Phase 1B)</button></li>
+      <li><a href="throw-a-thon/">🏫 Pass It On Throw-a-thon: sign up your student or register a school</a></li>
       <li><button class="lk soon" data-open="coach">📣 Learn the sport and become a coach</button></li>
     </ul>
     <div class="rowf"><span>This bag’s code:</span><span class="code" id="bagCode"></span></div>
     <div class="rowf"><span class="code">DISC-</span><input id="codeIn" aria-label="Enter the characters after DISC-" placeholder="XXXXXXXXXXXX" maxlength="16" autocapitalize="characters" autocomplete="off"><button class="btn navy small" id="codeGo">Restore bag</button><button class="btn navy small" id="resetBtn">Empty bag</button></div>
     <p class="note">Progress is saved on this device only. No names, no accounts. The code is just this bag’s contents written as letters, so nothing is stored anywhere and two kids with the same progress simply have the same code.</p>
   </div>
+</div>
+<button class="nextcue" data-go="throwathon"><span>School fundraiser</span><svg viewBox="0 0 34 40"><path class="chalk" pathLength="1" d="M17 3C12 14 22 20 17 34M9 26l8 9 8-9"/></svg></button>
+</section>
+
+<section class="scene deep" id="throwathon"><div class="shell">
+  <p class="kicker">Is your school doing it?</p>
+  <h2 class="cond h2">Pass It On Throw-a-thon</h2>
+  <p class="lead">Play two disc games in PE. Family and friends cheer you on. Your school gets new gear, and more kids get their first disc!</p>
+  <figure class="tatvid">
+    <video id="tatVid" src="videos/pass-it-on-throw-a-thon.mp4" muted playsinline loop controls preload="metadata" aria-label="Pass It On Throw-a-thon: 30-second explainer">
+      <track kind="captions" src="videos/pass-it-on-throw-a-thon.en.vtt" srclang="en" label="English">
+    </video>
+  </figure>
+  <div class="steps">
+    <div class="step"><i>🥏</i><b>Score Disc Points</b><span>Figure 8s and Partner Pepper, two minutes each. Every catch counts!</span></div>
+    <div class="step"><i>🎒</i><b>Spirit Mission</b><span id="tatSpirit">Finish your virtual bag.</span></div>
+    <div class="step"><i>🏫</i><b>Pass it on</b><span>Your school gets a share for PE. The rest brings ultimate to kids who don’t have a disc yet.</span></div>
+  </div>
+  <div class="playacts">
+    <a class="btn red" href="throw-a-thon/kids/">See the Throw-a-thon 🥏</a>
+  </div>
+  <p class="tatfine">The wristband and drawing ticket are only for kids at schools running a Throw-a-thon. Ask your PE teacher! The free sticker pack is for every finished bag.</p>
 </div></section>
 </main>
 
@@ -768,6 +795,7 @@ function renderHub(){
   $("#nextLine").innerHTML=nx?"Next mission: <b>"+nx.name+"</b>. Or pick anything you like!":"<b>Every mission complete.</b> You are ready for a real game!";
   $("#playLead").textContent=n===TOTAL?"Your bag is packed. Grab a disc, grab your friends and go play!":"You don’t need a full bag to start. You need a disc, some space and a friend.";
   $("#bagCode").textContent=makeCode();
+  $("#tatSpirit").textContent=n===TOTAL?"Done! ✦ Your packed bag counts as your Spirit Mission at a Throw-a-thon school.":"Finish your virtual bag ("+n+" of "+TOTAL+" missions). At a Throw-a-thon school, that earns a wristband and a drawing ticket!";
   $("#claimBtn").innerHTML=n===TOTAL?"🎁 Claim the free sticker pack (bag complete!)":"🎁 Free sticker pack: "+(TOTAL-n)+" missions to go";
 }
 function renderBag(){
@@ -776,6 +804,7 @@ function renderBag(){
   [["ess","Essentials"],["bon","Bonus"]].forEach(function(g){ h+='<p class="bsec">'+g[1]+'</p>';
     EQ.filter(function(e){return e.grp===g[0]}).forEach(function(e){var tot=eqMs(e.id).length,n=eqN(e.id),p=pieces(e);
       h+='<div class="eqrow '+(n===tot?"done":"")+'"><b>'+icon(e)+'</b><div><h3>'+e.name+'</h3><small>'+(e.id==="cones"?"1 mission · "+S.cones+" of 8 cones":e.pieces.map(function(x,i){return (i<p?"✦ ":"")+x[0].replace(/ \(.*/,"")}).join(" · "))+'</small></div><span>'+n+" of "+tot+(tot===1?" mission":" missions")+'</span></div>'}) });
+  if(nDone()===TOTAL) h+='<p class="msg">Bag packed! 🎉 Show a grown-up to claim your sticker pack.<small>Is your school doing the Pass It On Throw-a-thon? Your bag also counts as your Spirit Mission. <a href="throw-a-thon/kids/">See what you earn</a></small></p>';
   h+='<button class="btn red" data-home style="margin-top:8px">Keep packing</button>';
   $("#bBody").innerHTML=h;
 }
@@ -850,6 +879,8 @@ function holdGate(b,fn){var t;
 }
 holdGate($("#holdBtn"),function(){$("#grown").hidden=false;$("#holdBtn").hidden=true;$("#grown").scrollIntoView({behavior:"smooth",block:"nearest"})});
 holdGate($("#coachHold"),function(){location.hash="coach"});
+(function(v){ if(!v||RM||!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function(es){ if(es[0].isIntersecting){var p=v.play(); if(p&&p.catch) p.catch(function(){})} else v.pause() },{threshold:.4}).observe(v) })($("#tatVid"));
 holdGate($("#byHold"),function(){$("#byOut").hidden=false;$("#byHold").hidden=true});
 $("#codeGo").onclick=function(){var b=readCode($("#codeIn").value); if(!b){toast("That code didn’t work. Check it and try again.");return}
   M.forEach(function(m,i){if(b[i]) S.done[m.id]=1}); HI.forEach(function(h,i){if(b[M.length+i]) S.hi[h[0]]=1}); var q=M.length+HI.length, c=b[q]<<3|b[q+1]<<2|b[q+2]<<1|b[q+3]; S.cones=Math.max(S.cones,Math.min(8,c));

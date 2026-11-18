@@ -1,0 +1,59 @@
+{
+  "_note": "Single source of truth for the fundraiser's rules and copy numbers. Items marked draft are pending The Ultimate Foundation (TUF) and legal review.",
+  "name": "Pass It On Throw-a-thon",
+  "tagline": "A DISCover Ultimate Fundraiser",
+  "beneficiary": {
+    "org": "The Ultimate Foundation",
+    "status": "501(c)(3), incorporated in Colorado",
+    "ein": "TBD - confirm with TUF before publishing",
+    "purpose_draft": "The rest goes to The Ultimate Foundation, the philanthropic arm of USA Ultimate. It fuels a future for ultimate that is accessible to all backgrounds and identities: starter kits, coach training and new programs for kids who haven't found a disc yet."
+  },
+  "timing": {
+    "kickoff": "DISCover Ultimate Day (Saturday, mid-September)",
+    "challenge_week_window": "Any one week, late September through October",
+    "spring_window": "April to May"
+  },
+  "games": {
+    "round_minutes": 2,
+    "figure_8s": "Runner loops two cones; the thrower passes only after the runner rounds the far cone and heads back; the runner hands the disc back while looping round the thrower. Count catches.",
+    "partner_pepper": "Partners throw back and forth. Count completed catches.",
+    "class_total": "Whole class throws for 5 minutes; counts toward class rewards, not pledges.",
+    "disc_points": "Figure 8 catches + Pepper completions"
+  },
+  "grade_bands": [
+    { "grades": "K-2", "distance_yards": 5, "disc": "J*Star" },
+    { "grades": "3-5", "distance_yards": 7, "disc": "Grade 3 either disc; UltraStar from grade 4" },
+    { "grades": "6-8", "distance_yards": 10, "disc": "UltraStar" },
+    { "grades": "9-12", "distance_yards": 10, "disc": "UltraStar" }
+  ],
+  "giving": {
+    "default": "Flat gift, any amount",
+    "per_point": { "rate_usd": 1, "paid": "Up front at the student's goal", "default_cap_usd": 50, "donor_can_raise_cap": true },
+    "no_door_to_door": true
+  },
+  "school_share": {
+    "base_pct": 30,
+    "boosted_pct": 40,
+    "boost_rule": "At least half of enrolled students register",
+    "recipient": "School's choice: school, district, PTA or booster club",
+    "form": "School's choice: cash or equipment credit",
+    "restricted_to": "Physical education and athletics"
+  },
+  "student_rewards_draft": [
+    { "at": "Sign up", "reward": "Disc Crew sticker" },
+    { "at": "Spirit Mission", "reward": "Wristband and a national drawing entry" },
+    { "at_usd": 25, "reward": "Mini disc" },
+    { "at_usd": 50, "reward": "Throw-a-thon T-shirt" },
+    { "at_usd": 100, "reward": "Custom J*Star disc" },
+    { "at_usd": 250, "reward": "Glow disc and headband" },
+    { "at_usd": 500, "reward": "Team USA pack (placeholder name)" }
+  ],
+  "school_rewards_draft": [
+    { "at": "Half a class registers", "reward": "A class set of 10 J*Star discs" },
+    { "at": "School raises $1,000", "reward": "Starter kit of discs and cones, plus Community Coach access" },
+    { "at": "Every 20 Spirit Missions", "reward": "One entry in the national school equipment drawing" },
+    { "at": "Half the school registers", "reward": "School share rises from 30% to 40%" }
+  ],
+  "spirit_mission": "Free: complete the virtual bag on the DISCover Ultimate Youth Fun page. Earns a wristband and one national drawing entry; no purchase or donation needed.",
+  "national_drawing_prize": "TBD"
+}

@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Barlow+Condensed:ital,wght@1,800&family=Jost:wght@400;500;600;700&display=swap");
+
+/* DISCover Ultimate Youth Fun — component styles. Values come from tokens.json via tokens.css. */
+.du-root, .du-root *, .du-root *::before, .du-root *::after { box-sizing: border-box; }
+.du-root { font-family: var(--font-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.du-root a:not([class]) { color: inherit; text-decoration: none; }
+
+/* ── Button ── */
+.du-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  font-family: var(--font-body); font-weight: 600; font-size: 1.0625rem; line-height: 1;
+  padding: 1.05rem 1.5rem; border: 2px solid transparent; border-radius: var(--r-action);
+  cursor: pointer; text-decoration: none;
+  transition: background .18s ease, transform .12s ease, color .18s ease; }
+.du-btn:active { transform: translateY(1px); }
+.du-btn:focus-visible, .du-geo:focus-visible, .du-org__link:focus-visible, .du-select:focus-visible, .du-back:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 5px var(--blue); }
+.du-btn--red { background: var(--bright-red); color: var(--white); box-shadow: var(--shadow-red-button); }
+.du-btn--red:hover { background: var(--red); }
+.du-btn--ghost { background: var(--white-08); color: var(--white); border-color: var(--white-50); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.du-btn--ghost:hover { background: var(--white-18); }
+.du-btn--navy { background: var(--blue); color: var(--white); }
+.du-btn--navy:hover { background: var(--blue-bright); }
+.du-btn--block { width: 100%; }
+
+/* ── GeoButton ── */
+.du-geo { display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  background: var(--bright-red); color: var(--white); border: none; border-radius: var(--r-action);
+  font-family: var(--font-body); font-weight: 600; font-size: 1rem; padding: .9rem 1.25rem; cursor: pointer; }
+.du-geo svg { flex: 0 0 auto; }
+.du-geo:hover { background: var(--red); }
+
+/* ── Eyebrow ── */
+.du-eyebrow { display: inline-flex; align-items: center; gap: .5em;
+  background: var(--bright-red); color: var(--white); padding: .45em 1em; border-radius: var(--r-pill);
+  font-family: var(--font-body); font-weight: 700; font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: var(--shadow-eyebrow); }
+
+/* ── SceneHeading ── */
+.du-kicker { font-family: var(--font-body); font-weight: 700; font-size: .8125rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--red); margin: 0 0 .4em; }
+.du-h { font-family: var(--font-cond); font-weight: 800; font-style: italic; text-transform: uppercase;
+  font-size: clamp(2rem, 9vw, 2.5rem); line-height: .92; letter-spacing: -.015em; margin: 0; color: var(--blue); }
+.du-heading--blue .du-kicker { color: var(--sky); }
+.du-heading--blue .du-h, .du-heading--navy .du-h { color: var(--white); }
+@media (min-width: 768px) { .du-h { font-size: clamp(2.5rem, 4.5vw, 3.25rem); } }
+
+/* ── Reel ── */
+.du-reel { position: relative; display: block; width: 100%; aspect-ratio: 9/16; border-radius: var(--r-card); overflow: hidden;
+  color: var(--white); background-color: var(--navy-ink); background-size: cover; background-position: center;
+  box-shadow: var(--shadow-reel); }
+.du-reel__scrim { position: absolute; inset: 0; }
+.du-reel--backhand .du-reel__scrim { background: var(--scrim-reel-blue); }
+.du-reel--forehand .du-reel__scrim { background: var(--scrim-reel-red); }
+.du-reel--catch .du-reel__scrim { background: var(--scrim-reel-navy); }
+.du-reel__play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 54px; height: 54px; border-radius: 50%; background: var(--white-92);
+  display: flex; align-items: center; justify-content: center; }
+.du-reel__play svg { margin-left: 3px; }
+.du-reel__dur { position: absolute; top: 10px; right: 10px; background: var(--black-55); color: var(--white);
+  font-family: var(--font-body); font-weight: 600; font-size: .6875rem; padding: .25em .6em; border-radius: var(--r-pill); }
+.du-reel__cap { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2;
+  font-family: var(--font-body); font-weight: 700; font-size: 1.125rem; line-height: 1.25; }
+
+/* ── VideoTile ── */
+.du-tile { position: relative; display: block; aspect-ratio: 1/1; border-radius: var(--r-content); overflow: hidden;
+  background-color: var(--navy-ink); background-size: cover; background-position: center; }
+.du-tile::after { content: ""; position: absolute; inset: 0; background: var(--scrim-tile); }
+.du-tile--tall { aspect-ratio: auto; grid-row: span 2; }
+.du-tile__play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%; background: var(--white-90);
+  display: flex; align-items: center; justify-content: center; }
+.du-tile__play svg { margin-left: 2px; }
+.du-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-20); }
+
+/* ── OrgCard ── */
+.du-org { background: var(--white); border: 1.5px solid var(--light-gray); border-radius: var(--r-content);
+  padding: var(--s-40) var(--s-50); display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-30); }
+.du-org__name { font-family: var(--font-body); font-weight: 700; font-size: 1.125rem; line-height: 1.2; color: var(--blue); margin: 0; }
+.du-org__city { font-family: var(--font-body); font-weight: 600; font-size: .875rem; color: var(--red); margin: .25em 0 0; }
+.du-org__link { display: inline-flex; align-items: center; gap: .5em; font-family: var(--font-body); font-weight: 600; font-size: .875rem;
+  color: var(--blue); border: 2px solid var(--blue); border-radius: var(--r-action); padding: .5rem .85rem;
+  transition: background .18s ease, color .18s ease; }
+.du-org__link:hover { background: var(--blue); color: var(--white); }
+.du-org__link svg { flex: 0 0 auto; width: 14px; height: 14px; }
+@media (min-width: 768px) { .du-org { flex-direction: row; align-items: center; } .du-org .du-org__link { margin-left: auto; } }
+
+/* ── StateSelect ── */
+.du-state { display: flex; align-items: center; gap: var(--s-30); }
+.du-state label { font-family: var(--font-body); font-weight: 600; font-size: .875rem; color: var(--white-80); white-space: nowrap; }
+.du-select { flex: 1; font-family: var(--font-body); font-size: 1rem; font-weight: 500; color: var(--white);
+  background-color: var(--white-10); border: 1.5px solid var(--white-30); border-radius: var(--r-content);
+  padding: .65rem .8rem; -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23ffffff' d='M6 8 0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .8rem center; }
+.du-select option { color: var(--slate); }
+
+/* ── EmptyState ── */
+.du-empty { text-align: center; padding: var(--s-70) var(--s-40); }
+.du-empty__h { font-family: var(--font-cond); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 1.75rem; color: var(--blue); margin: 0 0 var(--s-30); }
+.du-empty__p { font-family: var(--font-body); font-size: 1rem; line-height: 1.5; color: var(--charcoal); max-width: 34ch; margin: 0 auto var(--s-50); }
+
+/* ── Topbar ── */
+.du-topbar { display: flex; align-items: center; justify-content: space-between; padding: 38px var(--s-50) 0; }
+.du-topbar__logo img { display: block; width: 108px; height: auto; filter: drop-shadow(0 2px 10px rgba(0,0,0,.5)); }
+.du-topbar__menu { width: 26px; height: 26px; display: flex; flex-direction: column; justify-content: center; gap: 5px; background: none; border: 0; padding: 0; }
+.du-topbar__menu span { height: 2px; background: var(--white); border-radius: 2px; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+@media (min-width: 768px) { .du-topbar { padding: 32px clamp(2rem, 5vw, 3rem) 0; } .du-topbar__logo img { width: 132px; } }
+
+/* ── ScrollCue ── */
+.du-cue { display: flex; align-items: center; justify-content: center; gap: .5em;
+  font-family: var(--font-body); font-weight: 600; font-size: .8125rem; letter-spacing: .04em; color: var(--white-75); }
+.du-cue svg { animation: du-bob 1.6s ease-in-out infinite; }
+@keyframes du-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .du-cue svg { animation: none; } }
+
+/* ── DirectoryCount ── */
+.du-count { font-family: var(--font-body); font-weight: 700; font-size: 1.25rem; color: var(--slate); margin: 0; }
+.du-count b { color: var(--blue); }
+
+/* ── BackLink ── */
+.du-back { display: inline-flex; align-items: center; gap: .4em; background: none; border: none; color: var(--white-85);
+  font-family: var(--font-body); font-weight: 600; font-size: .9375rem; padding: 0; cursor: pointer; }
+
+/* ── Preview grounds (used by the previews only) ── */
+.du-ground-light { background: var(--off-white); color: var(--slate); }
+.du-ground-navy { background: var(--navy-deep); color: var(--white); }
+.du-ground-blue { background: var(--watch-stripes), var(--watch-base); color: var(--white); }
+.du-ground-hero { background: var(--scrim-hero), var(--hero-fallback); color: var(--white); }
