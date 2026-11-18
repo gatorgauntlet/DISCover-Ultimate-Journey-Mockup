@@ -638,7 +638,20 @@ var QUESTIONS=[
  {q:"What is the throw that starts every point called?",a:["The pull","The kickoff","The serve"],why:"One team “pulls” the disc to the other to start each point.",lv:1},
  {q:"Your pass hits the ground. What happens next?",a:["Turnover: the other team gets it","You get another try","The point starts over"],why:"A dropped or blocked pass is a turnover, and the other team attacks right away.",lv:1},
  {q:"In a regular outdoor game, how many players per team are on the field?",a:["7","5","11"],why:"Standard ultimate is 7 on 7. Small games with friends work great too!",lv:2},
- {q:"What is another name for a forehand throw?",a:["A flick","A hook","A spike"],why:"It is called a flick because of the quick wrist snap.",lv:1}
+ {q:"What is another name for a forehand throw?",a:["A flick","A hook","A spike"],why:"It is called a flick because of the quick wrist snap.",lv:1},
+ /* Supplemental v2 (TQ-013..027). Rule numbers below came from the AI-written doc and are NOT yet coach-verified against the current USAU Official Rules. */
+ {q:"What do you say to start counting how long the thrower holds the disc?",a:["Stalling","Counting","One"],why:"The mark says “Stalling” and then counts from one to ten. If they reach ten, it is a turnover.",m:"call",lv:1}, /* TQ-013, 15.A.1 */
+ {q:"What is the most important rule in ultimate?",a:["Spirit of the Game","Never drop the disc","Always throw backhands"],why:"Spirit of the Game means playing fair, being safe, and treating everyone with respect. It is rule number one!",m:"circle",lv:1}, /* TQ-014, 2.A */
+ {q:"If a pass is coming in very low, how should you try to catch it?",a:["With hands under the rim","With the alligator catch","By kicking it up"],why:"For low throws, flip the crab catch upside down and scoop with your hands under the edges. Alligator catches work best near your chest.",m:"crab",lv:1}, /* TQ-016, basic skill. Explanation reworded to tie to the crab catch (coach confirmed low catch = upside-down crab) */
+ {q:"What is a “cut” in ultimate?",a:["A fast run to get open","Stopping the game","Dropping the disc on purpose"],why:"A cut is when you sprint and change direction to get away from a defender so you can catch a pass.",lv:2}, /* TQ-018, basic terminology */
+ {q:"When guarding the thrower, how much space must you give them?",a:["One disc’s width","You can touch them","Ten big steps"],why:"You cannot touch the thrower. You must give them at least the width of one disc of space to throw.",m:"nocontact",lv:1}, /* TQ-019, 15.B.3 */
+ {q:"What happens if two players disagree about a foul call?",a:["The disc goes back to the thrower","They play rock, paper, scissors","Both players leave the game"],why:"If you talk about a foul and cannot agree, the play is a “contest” and the disc goes back to the last thrower.",m:"call",lv:2}, /* TQ-021, 17.C.4 */
+ {q:"Which foot are you allowed to move when holding the disc?",a:["The one not planted as your pivot","Only your throwing foot","You cannot move your feet at all"],why:"One foot must stay planted as your pivot. You can step around with the other foot to aim your throw.",lv:1}, /* TQ-022, 16.C. Wrong answer 1 changed from "Your left foot only" (left/right rule) */
+ {q:"What happens if you catch the disc outside the boundary lines?",a:["It is a turnover","You carry it back inbounds","The point stops and starts over"],why:"The field has boundaries. If your first step after catching the disc is out of bounds, the other team gets it.",lv:2}, /* TQ-023, 11.A */
+ {q:"In a zone defense, what is the group of players guarding the thrower called?",a:["The cup","The wall","The shield"],why:"The cup is usually three players who try to block the thrower from passing the disc straight up the field.",m:"zone",lv:2}, /* TQ-024, basic terminology */
+ {q:"Can you knock the disc out of someone’s hands?",a:["No, that is a foul","Yes, if they are slow","Yes, but only from behind"],why:"Once a player catches the disc, you cannot touch it or them. Knocking it away is called a “strip” foul.",m:"call",lv:1}, /* TQ-025, 17.I.4.d */
+ {q:"Where should you look when making a cut?",a:["Toward the thrower","At the end zone","At your feet"],why:"Always keep your eyes on the person with the disc. They cannot pass to you if you are not looking!",lv:2}, /* TQ-026, basic skill */
+ {q:"What is it called when a defender knocks the disc out of the air?",a:["A block or D","A foul","A stall"],why:"If the disc is flying in the air, defenders can swat it down. This is a block, and their team gets the disc!",lv:2} /* TQ-027, 13.A.1 */
 ];
 var D={
  backhand:'<circle cx="52" cy="52" r="6"/><ellipse cx="38" cy="50" rx="6" ry="3.5"/><path marker-end="url(#ah)" d="M36 44Q26 24 46 8"/>',
@@ -647,11 +660,28 @@ var D={
  alligator:'<ellipse cx="50" cy="35" rx="22" ry="6"/><path d="M26 22Q50 10 74 22"/><path d="M26 48Q50 60 74 48"/>',
  incut:'<circle cx="50" cy="60" r="6"/><ellipse cx="62" cy="60" rx="5" ry="3"/><circle cx="50" cy="10" r="6"/><path marker-end="url(#ah)" d="M50 18V46"/>',
  outcut:'<circle cx="50" cy="60" r="6"/><ellipse cx="62" cy="60" rx="5" ry="3"/><circle cx="50" cy="40" r="6"/><path marker-end="url(#ah)" d="M50 32V6"/>',
- stack:'<circle cx="50" cy="62" r="5"/><ellipse cx="61" cy="62" rx="5" ry="3"/><circle cx="50" cy="44" r="5"/><circle cx="50" cy="31" r="5"/><circle cx="50" cy="18" r="5"/><circle cx="50" cy="5" r="4"/>'
+ stack:'<circle cx="50" cy="62" r="5"/><ellipse cx="61" cy="62" rx="5" ry="3"/><circle cx="50" cy="44" r="5"/><circle cx="50" cy="31" r="5"/><circle cx="50" cy="18" r="5"/><circle cx="50" cy="5" r="4"/>',
+ /* side view: thrower holds disc upside down by the non-throwing shoulder, flight angles up */
+ scoober:'<circle cx="62" cy="22" r="6"/><path d="M62 28V50M62 50L54 64M62 50L70 64M62 35L46 31"/><ellipse cx="40" cy="27" rx="8" ry="3" transform="rotate(-25 40 27)"/><path d="M33 29Q40 37 47 25"/><path marker-end="url(#ah)" d="M32 20Q22 8 8 10"/>',
+ /* disc face-on, a pinching hand on the rim at left and right */
+ crab:'<circle cx="50" cy="35" r="16"/><path d="M22 27Q30 29 34 33M22 43Q30 41 34 37M78 27Q70 29 66 33M78 43Q70 41 66 37"/>',
+ /* side view: O jumps up beside X, arms up to the disc */
+ sky:'<path d="M8 64H92" opacity=".5"/><path d="M26 50l10 10m0-10l-10 10"/><circle cx="62" cy="34" r="6"/><path d="M62 64V46" stroke-dasharray="3 4" marker-end="url(#ah)"/><path d="M58 29L55 14M66 29L69 14"/><ellipse cx="62" cy="9" rx="8" ry="3"/>',
+ juke:'<circle cx="50" cy="63" r="5"/><path stroke-dasharray="4 4" marker-end="url(#ah)" d="M50 56L72 38L30 8"/>',
+ mark:'<circle cx="50" cy="54" r="6"/><ellipse cx="63" cy="54" rx="5" ry="3"/><path d="M44 22l12 12m0-12l-12 12M26 28H44M56 28H74"/>',
+ zone:'<circle cx="50" cy="36" r="32" stroke-dasharray="3 4"/><path d="M46 14l8 8m0-8l-8 8M26 40l8 8m0-8l-8 8M66 40l8 8m0-8l-8 8"/>',
+ hstack:'<circle cx="50" cy="62" r="5"/><ellipse cx="61" cy="62" rx="5" ry="3"/><circle cx="18" cy="28" r="5"/><circle cx="39" cy="28" r="5"/><circle cx="61" cy="28" r="5"/><circle cx="82" cy="28" r="5"/>',
+ pull:'<path d="M10 7H90M10 67H90" opacity=".5"/><circle cx="46" cy="58" r="4"/><ellipse cx="57" cy="58" rx="5" ry="2.5"/><path marker-end="url(#ah)" d="M52 52V14"/>',
+ /* side view: diving flat, arms out to the disc */
+ layout:'<path d="M8 64H92" opacity=".5"/><circle cx="62" cy="46" r="5"/><path d="M57 48H20M20 48L8 42M20 50L10 58M60 46L76 42M60 50L76 49"/><ellipse cx="86" cy="44" rx="6" ry="2.5"/>',
+ pivot:'<circle cx="50" cy="26" r="6"/><ellipse cx="63" cy="24" rx="5" ry="3"/><path d="M46 46l8 8m0-8l-8 8"/><path stroke-dasharray="4 4" marker-end="url(#ah)" d="M30 50Q42 68 72 56"/>'
 };
 var CLIPS={backhand:"videos/backhand.mp4"};
 function clipHtml(s){ if(CLIPS[s.id]) return '<div class="clip vid"><video src="'+CLIPS[s.id]+'" controls playsinline preload="metadata" aria-label="'+mission(s.id).name+' demo video"></video></div>'; return '<div class="clip"><div><i>▶</i>15-second clip goes here</div></div>'; }
-var PAIRS=[["backhand","Backhand","Starts across your body"],["forehand","Forehand","Flick from your throwing side"],["hammer","Hammer","Up and over the top"],["alligator","Alligator Catch","One hand on top, one below"],["incut","In-Cut","Run toward the thrower"],["outcut","Out-Cut","Run away and go long"],["stack","The Stack","Line up to make space"]];
+/* 4th item true = mirror the diagram for left-handed players */
+var PAIRS=[["backhand","Backhand","Starts across your body",true],["forehand","Forehand","Flick from your throwing side",true],["hammer","Hammer","Up and over the top"],["alligator","Alligator Catch","One hand on top, one below"],["incut","In-Cut","Run toward the thrower"],["outcut","Out-Cut","Run away and go long"],["stack","The Stack","Line up to make space"],
+ /* Supplemental v2 (MP-008..017) */
+ ["scoober","Scoober","Upside down, backhand side",true],["crab","Crab Catch","Two hands grabbing the rim"],["sky","Sky","Jump high to catch it"],["juke","Juke","Fake one way, go the other"],["mark","Marking","Guarding the thrower closely"],["zone","Zone Defense","Guard a space, not a person"],["hstack","Horizontal Stack","Line up across the field"],["pull","The Pull","The long throw to start"],["layout","Layout","Dive to make the catch"],["pivot","Pivot","Keep one foot planted",true]];
 var STATIONS=[
  ["toss","Play Toss","Swipe throws and knock over cones",'<path d="M10 54H110M10 8H110M10 8V54M110 8V54M10 18H110M10 44H110"/><path d="M40 40l4-9 4 9zM70 30l4-9 4 9z"/><ellipse cx="88" cy="26" rx="8" ry="3"/><path d="M60 50Q70 36 80 28" stroke-dasharray="3 4"/>'],
  ["catch","Play Catch","Chomp it like an alligator",'<path d="M34 30L70 14M34 30L70 46"/><path d="M42 26l4 4 4-6 4 5 4-6 4 5M42 34l4-3 4 5 4-4 4 5 4-4" stroke-width="1.6"/><ellipse cx="94" cy="30" rx="12" ry="3.5"/><path d="M112 30h-4" />'],
@@ -1084,7 +1114,7 @@ function mStart(){ PM.round=done("m1")&&!done("m2")?2:1; mRound() }
 function mRound(){ var n=PM.round===1?4:6, set=shuffle(PAIRS).slice(0,n), right=shuffle(set), left=shuffle(set); PM.left=n; PM.sel=null;
   $("#mBody").innerHTML='<div class="msg" id="mMsg">Tap a move, then tap its play.<small>'+(PM.round===1?"Round 1: clues are on":"Round 2: no clues. You know these!")+'</small></div><div class="mgrid"><div class="mcol">'+
     left.map(function(p){return '<button class="mc" data-side="a" data-k="'+p[0]+'">'+p[1]+'</button>'}).join("")+'</div><div class="mcol">'+
-    right.map(function(p){return '<button class="mc" data-side="b" data-k="'+p[0]+'" aria-label="Play diagram'+(PM.round===1?": "+p[2]:"")+'"><svg viewBox="0 0 100 70"><g class="chalk" stroke-width="2.5"'+(S.hand==="L"&&(p[0]==="backhand"||p[0]==="forehand")?' transform="translate(100 0) scale(-1 1)"':"")+'>'+D[p[0]]+'</g></svg>'+(PM.round===1?"<small>"+p[2]+"</small>":"")+'</button>'}).join("")+'</div></div>';
+    right.map(function(p){return '<button class="mc" data-side="b" data-k="'+p[0]+'" aria-label="Play diagram'+(PM.round===1?": "+p[2]:"")+'"><svg viewBox="0 0 100 70"><g class="chalk" stroke-width="2.5"'+(S.hand==="L"&&p[3]?' transform="translate(100 0) scale(-1 1)"':"")+'>'+D[p[0]]+'</g></svg>'+(PM.round===1?"<small>"+p[2]+"</small>":"")+'</button>'}).join("")+'</div></div>';
   $$("#mBody .mc").forEach(function(b){b.onclick=function(){mTap(b)}}); }
 function mTap(b){
   if(!PM.sel||PM.sel.dataset.side===b.dataset.side){ if(PM.sel) PM.sel.classList.remove("sel"); PM.sel=b; b.classList.add("sel"); return }
