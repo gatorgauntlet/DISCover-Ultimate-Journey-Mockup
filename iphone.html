@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-phone-frame>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DISCover Ultimate: Pack Your Bag on an iPhone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<script>
+/* On a real phone the frame adds nothing: go straight to the page. ?force=1 keeps the frame. */
+if (window.innerWidth < 520 && !/[?&]force=1/.test(location.search)) location.replace("index.html" + location.hash);
+</script>
+<style>
+:root{
+  --navy:#002b5c; --navy-deep:#00112a; --red:#b30839; --sky:#7fb0ff;
+  --chalk:#fff; --chalk-80:rgba(255,255,255,.82); --chalk-30:rgba(255,255,255,.3); --chalk-12:rgba(255,255,255,.12);
+  --play:"Fredoka","DM Sans",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif;
+  --ios:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 30% 20%,#0a2a55 0%,var(--navy-deep) 60%);color:var(--chalk);font:400 16px/1.5 var(--body);overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px max(24px,4vw)}
+.panel{width:330px;flex:none;display:grid;gap:16px;align-content:center}
+.panel h1{margin:0;font:700 34px/1.05 var(--play);letter-spacing:-.01em}
+.panel h1 small{display:block;font:600 13px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--sky);margin-bottom:8px}
+.panel p{margin:0;color:var(--chalk-80);font-size:15px}
+.field{display:grid;gap:6px;font:600 13px/1.2 var(--body);color:var(--chalk-80)}
+select{min-height:44px;border-radius:12px;border:2px solid var(--chalk-30);background:rgba(255,255,255,.08);padding:0 12px;font-size:15px;font-weight:600;color:#fff}
+select option{color:#000}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 0;min-height:44px;border-radius:12px;border:2px solid var(--chalk-30);background:none;cursor:pointer;font-size:14px;font-weight:600;line-height:1.15;padding:6px 10px}
+.seg button small{display:block;font-weight:500;opacity:.8;font-size:12px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.tog{display:flex;align-items:center;gap:10px;font-size:15px;min-height:32px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--chalk-30);background:none;cursor:pointer;font:700 15px/1 var(--play);display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff}
+.btn.red{background:var(--red);border-color:var(--red)}
+.fine{font-size:13px!important;color:var(--chalk-80)}
+.toast{min-height:20px;font:600 13px/1.3 var(--body);color:var(--sky)}
+
+/* ---------- the phone ---------- */
+.fitbox{flex:none;position:relative}
+.device{position:absolute;left:0;top:0;transform-origin:0 0;
+  width:calc(var(--w) + 24px);height:calc(var(--h) + 24px);border-radius:calc(var(--r) + 12px);
+  background:#0b0b0d;padding:12px;
+  box-shadow:0 0 0 2px #5d6068,0 0 0 4px #2a2c31,0 0 0 5px #8b8e96,0 40px 90px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.35)}
+.device .key{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#9a9da5,#5d6068)}
+.screen{position:relative;width:var(--w);height:var(--h);border-radius:var(--r);overflow:hidden;background:var(--navy-deep);display:flex;flex-direction:column;isolation:isolate}
+.status{flex:none;height:54px;background:var(--navy-deep);color:#fff;display:grid;grid-template-columns:1fr 130px 1fr;align-items:center;font:600 17px/1 var(--ios);letter-spacing:-.01em;padding-top:4px;position:relative;z-index:2}
+.status .time{text-align:center;padding-left:8px}
+.status .icons{display:flex;justify-content:center;align-items:center;gap:6px;padding-right:6px}
+.island{position:absolute;left:50%;top:11px;width:126px;height:37px;margin-left:-63px;background:#000;border-radius:20px;z-index:3}
+iframe{flex:1 1 auto;width:100%;border:0;display:block;background:var(--navy-deep)}
+.safari{flex:none;height:76px;background:rgba(28,28,30,.97);border-top:.5px solid rgba(255,255,255,.14);padding:8px 12px 0;position:relative;z-index:2}
+.safari .pill{height:44px;border-radius:22px;background:rgba(255,255,255,.12);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;font:400 15px/1 var(--ios);color:#fff}
+.safari .pill span{text-align:center}
+.safari .url{display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.safari .aa{font:500 15px/1 var(--ios)}
+.noSafari .safari{display:none}
+.home-ind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(255,255,255,.9);z-index:4;pointer-events:none}
+
+/* stacked layout for narrower windows */
+@media (max-width:899px){
+  body{overflow:auto}
+  .stage{flex-direction:column;justify-content:flex-start;gap:16px;height:auto;min-height:100%;padding:16px}
+  .panel{width:100%;max-width:640px;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+  .panel h1,.panel>p,.panel .fine,.panel .toast{grid-column:1/-1}
+  .panel h1{font-size:26px}
+  .panel .intro{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="panel" id="panel">
+    <h1><small>DISCover Ultimate · mockup</small>Pack Your Bag on an iPhone</h1>
+    <p class="intro">The live page at iPhone size, not a screenshot. Click to tap, drag to swipe, and scroll with your trackpad or mouse wheel.</p>
+    <label class="field">Jump to
+      <select id="jump">
+        <option value="top">Welcome</option>
+        <option value="how">How it works</option>
+        <option value="hub">Missions and stations</option>
+        <option value="moves">Learn new moves</option>
+        <option value="play">Go play with friends</option>
+        <option value="toss">Play Toss</option>
+        <option value="catch">Play Catch</option>
+        <option value="timing">Throw to the Future</option>
+        <option value="huddle">Join the Huddle</option>
+        <option value="match">Playbook Match</option>
+        <option value="backyard">Backyard Challenges</option>
+        <option value="bag">Your virtual bag</option>
+        <option value="near">Where to play</option>
+        <option value="coach">For grown-ups</option>
+        <option value="later">Later phases (password)</option>
+      </select>
+    </label>
+    <div class="field">Phone size
+      <div class="seg" role="group" aria-label="Phone size">
+        <button type="button" data-size="std" aria-pressed="true">Standard<small>393 × 852</small></button>
+        <button type="button" data-size="max" aria-pressed="false">Max<small>440 × 956</small></button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="tog"><input type="checkbox" id="tbTog" checked> Safari toolbar</label>
+      <label class="tog"><input type="checkbox" id="dotTog" checked> Touch dot for screen recordings</label>
+    </div>
+    <div class="btns">
+      <button type="button" class="btn" id="restart">↻ Restart</button>
+      <button type="button" class="btn" id="fresh">Start fresh</button>
+      <a class="btn red" id="back" href="index.html">← Full page</a>
+    </div>
+    <p class="fine">Start fresh empties the virtual bag and the warm-up answers saved in this browser, on the full page too, so the next visit plays like a first one.</p>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="fitbox" id="fitbox">
+    <div class="device" id="device">
+      <i class="key" data-k="action"></i><i class="key" data-k="volup"></i><i class="key" data-k="voldn"></i><i class="key" data-k="power"></i>
+      <div class="screen" id="screen">
+        <div class="island" aria-hidden="true"></div>
+        <div class="status" aria-hidden="true">
+          <span class="time">9:41</span><span></span>
+          <span class="icons">
+            <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.5 10.8.4 8 .4S2.7 1.5.8 3.3L2 4.6C3.6 3.1 5.7 2.2 8 2.2zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3C11.4 4.7 9.8 4 8 4s-3.4.7-4.6 1.8l1.2 1.3C5.5 6.3 6.7 5.8 8 5.8zm0 3.5c-.5 0-1 .2-1.3.5L8 11.6l1.3-1.8c-.3-.3-.8-.5-1.3-.5z" fill="#fff"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="#fff" fill-opacity=".4"/></svg>
+          </span>
+        </div>
+        <iframe id="app" name="du-iphone dot" title="DISCover Ultimate: Pack Your Bag, shown at iPhone size"></iframe>
+        <div class="safari" aria-hidden="true">
+          <div class="pill"><span class="aa"><small style="font-size:11px">A</small>A</span><span class="url"><svg width="10" height="13" viewBox="0 0 10 13"><rect x="0" y="5.5" width="10" height="7.5" rx="1.6" fill="#fff" fill-opacity=".75"/><path d="M2.3 5.6V3.9a2.7 2.7 0 0 1 5.4 0v1.7" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.4"/></svg><span id="host"></span></span><span>↻</span></div>
+        </div>
+        <i class="home-ind" aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SIZES={std:{w:393,h:852,r:55},max:{w:440,h:956,r:62}};
+  var PREF_KEY="du_iphone_view", P={size:"std",toolbar:true,dot:true};
+  try{var saved=JSON.parse(localStorage.getItem(PREF_KEY)||"null"); if(saved) for(var k in saved) P[k]=saved[k]}catch(e){}
+  function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(P))}catch(e){}}
+
+  var dev=document.getElementById("device"), box=document.getElementById("fitbox"), scr=document.getElementById("screen"),
+      app=document.getElementById("app"), panel=document.getElementById("panel"), back=document.getElementById("back"),
+      jump=document.getElementById("jump"), toast=document.getElementById("toast");
+  document.getElementById("host").textContent=location.hostname||"localhost";
+
+  function say(t){toast.textContent=t; clearTimeout(say.t); say.t=setTimeout(function(){toast.textContent=""},2600)}
+
+  /* size the phone, then scale it to fit the window */
+  function applySize(){
+    var S=SIZES[P.size]||SIZES.std;
+    dev.style.setProperty("--w",S.w+"px"); dev.style.setProperty("--h",S.h+"px"); dev.style.setProperty("--r",S.r+"px");
+    var H=S.h+24, k=S.h/852;
+    [["action",112,30,"l"],["volup",172,60,"l"],["voldn",246,60,"l"],["power",206,96,"r"]].forEach(function(b){
+      var el=dev.querySelector('[data-k="'+b[0]+'"]'); el.style.top=(b[1]*k)+"px"; el.style.height=(b[2]*k)+"px";
+      el.style.left=b[3]==="l"?"-9px":""; el.style.right=b[3]==="r"?"-9px":""; });
+    document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.size===P.size))});
+    scr.classList.toggle("noSafari",!P.toolbar);
+    fit();
+  }
+  function fit(){
+    var S=SIZES[P.size]||SIZES.std, W=S.w+24, H=S.h+24, stacked=matchMedia("(max-width:899px)").matches;
+    var availH=innerHeight-(stacked?panel.offsetHeight+48:48), availW=stacked?innerWidth-32:innerWidth-panel.offsetWidth-56-2*Math.max(24,innerWidth*.04);
+    var s=Math.max(.35,Math.min(1,availH/H,availW/W));
+    dev.style.transform="scale("+s+")"; box.style.width=(W*s)+"px"; box.style.height=(H*s)+"px";
+  }
+  addEventListener("resize",fit);
+
+  /* the page inside */
+  function inner(){try{return app.contentWindow.location.href&&app.contentWindow}catch(e){return null}}
+  function curHash(){var w=inner(); return w?w.location.hash:location.hash}
+  function syncBack(){var h=curHash(); back.href="index.html"+h; if(h!==location.hash) history.replaceState(null,"",h||location.pathname)}
+  function applyDot(){app.name="du-iphone"+(P.dot?" dot":""); var w=inner(); if(w&&w.document&&w.document.documentElement){w.document.documentElement.classList.add("framed"); w.document.documentElement.classList.toggle("touchdot",P.dot)}}
+  app.addEventListener("load",function(){ applyDot(); var w=inner(); if(w) w.addEventListener("hashchange",syncBack); syncBack(); });
+  function load(hash){ app.name="du-iphone"+(P.dot?" dot":""); app.src="index.html?v="+Date.now()+(hash||""); }
+
+  jump.addEventListener("change",function(){ var v=jump.value, w=inner();
+    if(w){ if(w.location.hash==="#"+v) w.dispatchEvent(new HashChangeEvent("hashchange")); else w.location.hash=v; var el=w.document.getElementById(v); if(el&&["top","how","hub","moves","play"].indexOf(v)>=0) el.scrollIntoView(); }
+    else load("#"+v); });
+  document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){P.size=b.dataset.size; savePrefs(); applySize()})});
+  document.getElementById("tbTog").checked=P.toolbar; document.getElementById("dotTog").checked=P.dot;
+  document.getElementById("tbTog").addEventListener("change",function(e){P.toolbar=e.target.checked; savePrefs(); applySize()});
+  document.getElementById("dotTog").addEventListener("change",function(e){P.dot=e.target.checked; savePrefs(); applyDot()});
+  document.getElementById("restart").addEventListener("click",function(){ load(""); say("Restarted from the top."); });
+  document.getElementById("fresh").addEventListener("click",function(){ try{localStorage.removeItem("du_bag_v2")}catch(e){} load(""); say("Fresh start: empty bag, warm-up comes back."); });
+
+  var start=location.hash; if(start){ var opt=jump.querySelector('option[value="'+start.slice(1).replace(/"/g,"")+'"]'); if(opt) jump.value=opt.value }
+  applySize(); load(start);
+})();
+</script>
+</body>
+</html>

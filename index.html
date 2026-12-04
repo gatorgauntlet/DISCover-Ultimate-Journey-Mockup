@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DISCover Ultimate: Pack Your Bag (barebones mockup)</title>
+<script>/* inside iphone.html's phone frame: hide scrollbars, allow the touch dot */
+try{if(/^du-iphone/.test(window.name)){document.documentElement.classList.add("framed");if(/dot/.test(window.name))document.documentElement.classList.add("touchdot")}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
@@ -43,6 +45,14 @@ h1,h2,h3,p,ol{margin:0}
 .chip:active{transform:scale(.96)}
 .chip[aria-pressed="true"]{background:var(--chalk);color:var(--navy);border-color:var(--chalk)}
 .chip.bagchip{background:var(--red);border-color:var(--red)}
+a.chip{color:inherit;text-decoration:none}
+#phoneBtn{display:none}
+@media (min-width:900px){#phoneBtn{display:inline-flex}}
+html.framed #phoneBtn{display:none}
+html.framed,html.framed *{scrollbar-width:none}
+html.framed ::-webkit-scrollbar{display:none;width:0;height:0}
+html.touchdot,html.touchdot *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='13' fill='rgba(255,255,255,.4)' stroke='rgba(0,0,0,.4)' stroke-width='1.5'/%3E%3C/svg%3E") 16 16,pointer!important}
+html.touchdot *:active{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='10' fill='rgba(255,255,255,.7)' stroke='rgba(0,0,0,.5)' stroke-width='1.5'/%3E%3C/svg%3E") 16 16,pointer!important}
 .chip .lbl{display:none}
 @media (min-width:560px){.chip .lbl{display:inline}.brand{max-width:none;font-size:20px;white-space:nowrap}.brand small{display:block}}
 
@@ -393,6 +403,7 @@ html.snap .scene{scroll-snap-align:start;min-height:calc(100svh - var(--bar));di
 
 <header class="bar"><div class="shell">
   <div class="brand">DISCover Ultimate<small>Barebones mockup</small></div>
+  <a class="chip" id="phoneBtn" href="iphone.html" title="Mockup control: see this page inside an iPhone frame">📱<span class="lbl">iPhone view</span></a>
   <button class="chip" id="snapBtn" aria-pressed="false" title="Mockup control: full-screen snap scrolling">📌<span class="lbl">Snap <b id="snapTxt">off</b></span></button>
   <button class="chip" id="warmBtn" aria-label="Change your warm-up answers">👋<span class="lbl">Warm-up</span></button>
   <button class="chip" id="soundBtn" aria-pressed="false" aria-label="Sound: replays the welcome with music">🔇<span class="lbl">Sound</span></button>
@@ -997,6 +1008,8 @@ $("#rowL").onclick=function(){$("#cards").scrollBy({left:-312,behavior:"smooth"}
 $("#rowR").onclick=function(){$("#cards").scrollBy({left:312,behavior:"smooth"})};
 
 function applySnap(){document.documentElement.classList.toggle("snap",S.snap);$("#snapBtn").setAttribute("aria-pressed",S.snap);$("#snapTxt").textContent=S.snap?"on":"off"}
+$("#phoneBtn").onclick=function(e){ e.preventDefault(); var h=location.hash.slice(1), sp=h&&document.getElementById("sp-"+h); if(!(sp&&sp.classList.contains("open"))) h=""; if(!h){ var best="top"; ["top","how","hub","moves","play"].forEach(function(id){ var el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<innerHeight*.4) best=id }); h=best }
+  location.href="iphone.html#"+h };
 $("#snapBtn").onclick=function(){S.snap=!S.snap;save();applySnap();toast(S.snap?"Snap scroll on: one full screen per swipe":"Snap scroll off: free scrolling")};
 function applySound(){var b=$("#soundBtn");b.setAttribute("aria-pressed",S.sound);b.firstChild.textContent=S.sound?"🔊":"🔇"}
 $("#soundBtn").onclick=function(){S.sound=!S.sound;save();applySound(); if(S.sound){window.scrollTo(0,0);intro(true)} else {try{$("#tag").muted=true}catch(e){}} };
