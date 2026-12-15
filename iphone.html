@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <script>
 /* On a real phone the frame adds nothing: go straight to the page. ?force=1 keeps the frame. */
-if (window.innerWidth < 520 && !/[?&]force=1/.test(location.search)) location.replace("index.html" + location.hash);
+if (window.innerWidth < 520 && !/[?&]force=1/.test(location.search)) location.replace("index.html" + location.search.replace(/[?&]force=1/,""));
 </script>
 <style>
 :root{
@@ -177,16 +177,18 @@ iframe{flex:1 1 auto;width:100%;border:0;display:block;background:var(--navy-dee
   addEventListener("resize",fit);
 
   /* the page inside */
+  var SECTIONS=["top","how","hub","moves","play"];
   function inner(){try{return app.contentWindow.location.href&&app.contentWindow}catch(e){return null}}
-  function curHash(){var w=inner(); return w?w.location.hash:location.hash}
-  function syncBack(){var h=curHash(); back.href="index.html"+h; if(h!==location.hash) history.replaceState(null,"",h||location.pathname)}
+  function stationNow(){var w=inner(); try{return new URLSearchParams(w?w.location.search:location.search).get("station")||""}catch(e){return ""}}
+  /* keep this page's address and the Full page link in step with what the phone shows */
+  function syncBack(){var s=stationNow(), q=s?"?station="+s:""; back.href="index.html"+q; try{history.replaceState(null,"",location.pathname+q)}catch(e){}}
   function applyDot(){app.name="du-iphone"+(P.dot?" dot":""); var w=inner(); if(w&&w.document&&w.document.documentElement){w.document.documentElement.classList.add("framed"); w.document.documentElement.classList.toggle("touchdot",P.dot)}}
-  app.addEventListener("load",function(){ applyDot(); var w=inner(); if(w) w.addEventListener("hashchange",syncBack); syncBack(); });
-  function load(hash){ app.name="du-iphone"+(P.dot?" dot":""); app.src="index.html?v="+Date.now()+(hash||""); }
+  app.addEventListener("load",function(){ applyDot(); var w=inner(); if(w){ w.addEventListener("du:route",syncBack); w.addEventListener("popstate",syncBack) } syncBack(); });
+  function load(q){ app.name="du-iphone"+(P.dot?" dot":""); app.src="index.html"+(q||"?")+(q&&q.length>1?"&":"")+"v="+Date.now(); }
 
-  jump.addEventListener("change",function(){ var v=jump.value, w=inner();
-    if(w){ if(w.location.hash==="#"+v) w.dispatchEvent(new HashChangeEvent("hashchange")); else w.location.hash=v; var el=w.document.getElementById(v); if(el&&["top","how","hub","moves","play"].indexOf(v)>=0) el.scrollIntoView(); }
-    else load("#"+v); });
+  jump.addEventListener("change",function(){ var v=jump.value, w=inner(), isSec=SECTIONS.indexOf(v)>=0;
+    if(w&&w.DUgo){ if(isSec){ w.DUgo(""); var el=w.document.getElementById(v); if(el) el.scrollIntoView() } else w.DUgo(v) }
+    else load(isSec?"?at="+v:"?station="+v); });
   document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){P.size=b.dataset.size; savePrefs(); applySize()})});
   document.getElementById("tbTog").checked=P.toolbar; document.getElementById("dotTog").checked=P.dot;
   document.getElementById("tbTog").addEventListener("change",function(e){P.toolbar=e.target.checked; savePrefs(); applySize()});
@@ -194,8 +196,10 @@ iframe{flex:1 1 auto;width:100%;border:0;display:block;background:var(--navy-dee
   document.getElementById("restart").addEventListener("click",function(){ load(""); say("Restarted from the top."); });
   document.getElementById("fresh").addEventListener("click",function(){ try{localStorage.removeItem("du_bag_v2")}catch(e){} load(""); say("Fresh start: empty bag, warm-up comes back."); });
 
-  var start=location.hash; if(start){ var opt=jump.querySelector('option[value="'+start.slice(1).replace(/"/g,"")+'"]'); if(opt) jump.value=opt.value }
-  applySize(); load(start);
+  /* ?station=toss or ?at=moves opens the phone there; old #toss links still work */
+  var qs=new URLSearchParams(location.search), start=qs.get("station")||qs.get("at")||location.hash.slice(1)||"";
+  var opt=start&&jump.querySelector('option[value="'+start.replace(/[^a-z]/g,"")+'"]'); if(opt) jump.value=opt.value;
+  applySize(); load(!opt?"":(SECTIONS.indexOf(opt.value)>=0?"?at=":"?station=")+opt.value);
 })();
 </script>
 </body>
