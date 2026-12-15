@@ -1465,7 +1465,9 @@ var T=(function(){
     if(len<12){ if(p1.y>YOU.y-40){msg("Aim up the field!","Tap a spot closer to the far end zone.");return} tg=p1; $("#tSwipeG").setAttribute("opacity",0); }
     else { if(dy>-8){msg("Swipe UP the field!","Your target is toward the far end zone.");return} var pw=Math.max(70,Math.min(320,len*1.7)); tg={x:YOU.x+dx/len*pw,y:YOU.y-22+dy/len*pw};
       var pct=Math.round((pw-70)/250*100); $("#tSwipe").setAttribute("d","M"+p0x.toFixed(0)+" "+p0y.toFixed(0)+"L"+p1.x.toFixed(0)+" "+p1.y.toFixed(0));
-      var mx=(p0x+p1.x)/2, my=Math.max(90,Math.min(320,(p0y+p1.y)/2)), right=mx<170; $("#tSwipeT").setAttribute("x",(mx+(right?14:-14)).toFixed(0)); $("#tSwipeT").setAttribute("y",my.toFixed(0)); $("#tSwipeT").setAttribute("text-anchor",right?"start":"end"); $("#tSwipeT").textContent="Your swipe: "+(pct<34?"short":pct<67?"medium":"long")+" ("+pct+"% power)"; $("#tSwipeG").setAttribute("opacity",.95); }
+      var SW=$("#tSwipeT"); SW.textContent="Your swipe: "+(pct<34?"short":pct<67?"medium":"long")+" ("+pct+"% power)"; SW.setAttribute("text-anchor","middle");
+      /* keep the label inside the field: centred over the end of the swipe, nudged in from the sidelines */
+      var tw=150; try{tw=SW.getComputedTextLength()||tw}catch(_){} SW.setAttribute("x",Math.max(20+tw/2,Math.min(280-tw/2,p1.x)).toFixed(0)); SW.setAttribute("y",Math.max(88,Math.min(316,Math.min(p0y,p1.y)-12)).toFixed(0)); $("#tSwipeG").setAttribute("opacity",.95); }
     tg.x=Math.max(16,Math.min(284,tg.x)); tg.y=Math.max(14,tg.y); throwTo(tg); });
   function throwTo(tg){
     if(lv===3&&!st.running){st.running=true;st.t=performance.now()}
